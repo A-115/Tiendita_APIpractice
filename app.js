@@ -95,16 +95,20 @@ function renderizarGraficas(datos) {
         }
     });
 
-    // Gráfica de Pastel (Doughnut)
-    const ctxPastel = document.getElementById('graficaPastel').getContext('2d');
-    graficaPastelInstancia = new Chart(ctxPastel, {
-        type: 'doughnut',
+    // Gráfica de Línea: Ingresos por día
+    const ctxLinea = document.getElementById('graficaPastel').getContext('2d');
+    graficaPastelInstancia = new Chart(ctxLinea, {
+        type: 'line',
         data: {
-            labels: datos.pastel.labels,
+            labels: datos.linea.labels,
             datasets: [{
-                data: datos.pastel.data,
-                backgroundColor: colores,
-                borderWidth: 0
+                label: 'Ingresos diarios ($)',
+                data: datos.linea.data,
+                borderColor: '#C5A059',
+                backgroundColor: 'rgba(197, 160, 89, 0.15)',
+                fill: true,
+                tension: 0.4,
+                pointRadius: 3
             }]
         }
     });

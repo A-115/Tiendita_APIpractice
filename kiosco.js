@@ -140,5 +140,25 @@ async function procesarPago() {
     }
 }
 
+const fotoUrl = p.imagen && p.imagen.trim() !== "" 
+    ? p.imagen 
+    : "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=400&q=80";
+
+card.innerHTML = `
+    <div class="producto-card p-3 border rounded shadow-sm bg-white h-100 d-flex flex-column justify-content-between">
+        <div>
+            <img src="${fotoUrl}" alt="${p.nombre}" class="w-100 rounded mb-2" style="height: 140px; object-fit: cover;">
+            <h6 class="mb-1 fw-bold">${p.nombre}</h6>
+            <span class="badge bg-light text-dark mb-2 border">Disponibles: ${p.cantidad}</span>
+        </div>
+        <div class="d-flex justify-content-between align-items-center mt-3">
+            <span class="precio text-success fw-bold">$${p.precio.toFixed(2)}</span>
+            <button class="btn btn-sm btn-outline-primary rounded-circle" onclick="agregarAlCarrito(${p.id}, '${p.nombre}', ${p.precio})">
+                <i class="bi bi-plus-lg"></i> +
+            </button>
+        </div>
+    </div>
+`;
+
 // Inicializar la vista cargando el catálogo
 document.addEventListener("DOMContentLoaded", cargarMenu);
